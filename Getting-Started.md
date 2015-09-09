@@ -86,7 +86,7 @@ Now, we will set up the **viewport** and **projection** of OpenGL. Viewport is t
 
     viewPort = new ViewPort2D(0, 0, core.getScreenWidth(), core.getScreenHeight());
     viewPort.showView();
-    viewPort.projectView();
+    viewPort.projectView(shader);
 
 Note that SampleCore has three different kind of methods which return the screen's width (and height respectively) : `getMonitorWidth()`, `getWindowWidth()` and `getScreenWidth()`. _Monitor width_ is your device's horizontal screen resolution in pixels, while _window width_ describes the game's default screen width in windowed mode. _Screen width_ is the actual width of your game's screen, that's why we use it for the viewport.
 
