@@ -18,9 +18,9 @@ ZanLibrary's features are divided into several modules, each representing a pack
 
 - **Core module** (window management, game loop, panel system)
 - **Input module** (keyboard and mouse input event handling)
-- **Graphics module** (OpenGL wrapper, texture loader, text rendering, .obj file loader, etc.)
+- **Graphics module** (OpenGL wrapper, texture loader, text rendering, etc.)
 - **Sound module** (3D audio playback)
 - **Network module** (socket programming)
-- **Utility module** (maths library, file reader, data interface, miscellaneous useful utilities)
+- **Utility module** (maths library, file reader, data interface, misc. utilities)
 
-Sample codes using ZanLibrary can be found in the [zan.lib.sample package](https://github.com/rozanxt/zanlib/tree/master/ZanLibrary/src/zan/lib/sample).
+Sample codes using ZanLibrary can be found in the [zan.lib.sample](https://github.com/rozanxt/zanlib/tree/master/ZanLibrary/src/zan/lib/sample) package.
