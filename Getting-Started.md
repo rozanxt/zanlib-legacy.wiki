@@ -183,6 +183,19 @@ Finally, you can toggle fullscreen mode easily with the `core.toggleFullScreen()
     if (InputManager.isKeyReleased(InputManager.IM_KEY_ESCAPE)) core.close();
     else if (InputManager.isKeyReleased(InputManager.IM_KEY_F11)) core.toggleFullScreen();
 
+Also, as your game's screen size changes when switching into fullscreen mode, you have to adjust the viewport by adding this method to your panel:
+
+    @Override
+    public void onScreenResize(int width, int height) {
+        shader.bindState();
+        viewPort.setScreenSize(width, height);
+        viewPort.setViewPort(0, 0, width, height);
+        viewPort.showView();
+        viewPort.projectView(shader);
+    }
+
+Run the program and test it out!
+
 ### Conclusion
 
 Congratulations, you have made your first step into Java game programming using ZanLibrary! This tutorial provides a basic understanding on how to use ZanLibrary, however there are still many useful features explained in other articles. You can also find sample codes as well as the source code to this tutorial in the [sample](https://github.com/rozanxt/zanlib/tree/master/ZanLibrary/src/zan/lib/sample) folder.
