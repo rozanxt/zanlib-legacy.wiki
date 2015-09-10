@@ -6,7 +6,7 @@ ZanLibrary is a framework and library for simple Java game development which ena
 
 ZanLibrary also has an Android port, providing similar interface, thus making it easy to deploy on Android systems.
 
-For the desktop version, ZanLibrary uses LWJGL 3 (http://www.lwjgl.org/) and Paul Lamb's Sound System (http://www.paulscode.com/).
+For the desktop version, ZanLibrary uses [LWJGL 3](http://www.lwjgl.org/) and [Paul Lamb's Sound System](http://www.paulscode.com/).
 
 ### Getting Started
 
