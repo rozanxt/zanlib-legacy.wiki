@@ -10,7 +10,7 @@ That's it! Now you can start using ZanLibrary. In this tutorial, we will create 
 
 ZanLibrary consists of several modules, one of which is the core module based on a class called **CoreEngine**. Every program running ZanLibrary contains an instance of CoreEngine which is in charge of handling the window and game loop. Although LWJGL 3 supports multiple windows, ZanLibrary is currently only able to create one main window. This will be changed in future releases.
 
-To start coding, create a Java class (which will be referred as _SampleCore_ in this tutorial) extending _zan.lib.core.CoreEngine_ and put the main method into it. There, create an instance of SampleCore and call `run()` on it afterwards. You can now run the program as an application to test it.
+To start coding, create a Java class (which will be referred as _SampleCore_ in this tutorial) extending _zan.lib.core.CoreEngine_ and put the main method into it. There, create an instance of SampleCore and call `run()` on it afterwards.
 
     package zan.lib.sample;
 
@@ -25,9 +25,9 @@ To start coding, create a Java class (which will be referred as _SampleCore_ in 
 
     }
 
-By now, you should see a blank window and a message saying _"Warning in 'CoreEngine': No panels set!"_ in your console. This was expected as you need to initialize your class with a panel first before running it. **Panels** are classes which extends the abstract _zan.lib.core.BasePanel_ class in the core module and therefore inherit the methods: `init()`, `destroy()`, `update(double time)` and `render(double ip)`. Those methods will be called by CoreEngine respectively.
+If you run the program as an application now, the application window will crash immediately and you will see a message saying _"Error in 'CoreEngine': No panels set!"_ in your console. This was expected as you need to initialize your class with a panel first before running it. **Panels** are classes which extend the abstract _zan.lib.core.BasePanel_ class in the core module and therefore inherit the methods: `init()`, `destroy()`, `update(double time)` and `render(double ip)`. Those methods will be called by CoreEngine respectively.
 
-Close the test program and create another class extending BasePanel (referred as _SamplePanel_). Every subclass of BasePanel has to override the methods mentioned above. For this tutorial, add a field of the type SampleCore in the SamplePanel class.
+Create another class extending BasePanel (referred as _SamplePanel_). Every subclass of BasePanel has to override the methods mentioned above. For this tutorial, add a field of the type SampleCore in the SamplePanel class.
 
     package zan.lib.sample;
 
@@ -63,7 +63,7 @@ Close the test program and create another class extending BasePanel (referred as
 
     }
 
-Now, add `core.setPanel(new SamplePanel(core))` to the main method before `core.run()`.
+Now, add `core.setPanel(new SamplePanel(core))` to the main method before `core.run()` and test your program. You will see a blank window if everything is working properly.
 
 There are several methods you can call before running SampleCore to modify its properties. The most important calls are probably `core.setTitle(String title)` and `core.setScreenSize(int width, int height)` to change the window title and size. As CoreEngine handles the main loop of the game, you can also call `core.setTargetUPS(double ups)` or `core.setTargetFPS(double fps)` to set the preferred updates per second and frames per second of your game. Those methods can also be called mid-game through the SampleCore reference in SamplePanel. You can look up other useful SampleCore methods in the _ZanLibrary documentation_.
 
@@ -114,7 +114,7 @@ Now, we can finally create our VertexObject.
 
 In `setAttributes(int coords, int normals, int colors, int texcoords)` we specify the structure of our vertex array. As mentioned above, it consists of **two position coordinates** and **three color values**. We haven't added any normal or texture coordinates data, so just set them to zero. Note that vertex data should be specified in the order given above. You can change the drawing mode of the VertexObject using the `setDrawMode(int mode)` method. The static final fields for drawing modes in the VertexObject class is identical to those in OpenGL and it is set to `VertexObject.GL_TRIANGLES` by default. You can also create your VertexObject using one single line: `object = new VertexObject(vertices, indices, 2, 0, 3, 0, VertexObject.GL_TRIANGLES)`.
 
-To render your VertexObject, simply call `object.render(shader)` in the `render(double ip)` method of SamplePanel. Make sure to call `shader.bind()` first to tell OpenGL to use that shader for rendering. Also, don't forget to call `object.destroy()` and `shader.destroy()` in the `destroy()` method of SamplePanel to clean up, and _voilà!_ Run your program and you will see a colored triangle in your program window.
+To render your VertexObject, simply call `object.render(shader)` in the `render(double ip)` method of SamplePanel. Make sure to call `shader.bind()` first to tell OpenGL to use that shader for rendering. Also, don't forget to call `object.destroy()` and `shader.destroy()` in the `destroy()` method of SamplePanel to clean up, and _voilà!_ Run your program and you will see a colored triangle in your application window.
 
 ### Object transformations
 
@@ -152,7 +152,7 @@ So let's say we want to rotate our triangle exactly by 180° per second. Then al
 
 Note that the _time_ parameter is just the current time calculated since the start of your program. Usually, we won't need it in a fixed timestep game loop.
 
-If you replace the angle value in your rotate method with _tick_ and run the program, you will see a rotating triangle, just as promised at start. But if you're keen, you will notice that the movement of your triangle is a little bit jaggy. This is caused by the fact that the rotation only changes 50 times in a second. Our screen however renders the objects more frequently. To make the movement smooth, we could also interpolate the rotation between each update call. ZanLibrary's _zan.lib.util.Utility_ class has a simple method for this job.
+If you replace the angle value in your _rotate_ method with _tick_ and run the program, you will see a rotating triangle, just as promised at start. But if you're keen, you will notice that the movement of your triangle is a little bit jaggy. This is caused by the fact that the rotation only changes 50 times in a second. Our screen however renders the objects more frequently. To make the movement smooth, we could also interpolate the rotation between each update call. ZanLibrary's _zan.lib.util.Utility_ class has a simple method for this job.
 
     public void render(double ip) {
         shader.bind();
