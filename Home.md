@@ -23,4 +23,4 @@ ZanLibrary's features are divided into several modules, each representing a pack
 - **Network module** (socket programming)
 - **Utility module** (maths library, file reader, data interface, misc. utilities)
 
-Sample codes using ZanLibrary can be found in the [zan.lib.sample](https://github.com/rozanxt/zanlib/tree/master/ZanLibrary/src/zan/lib/sample) package.
+Sample codes using ZanLibrary can be found in the [sample](https://github.com/rozanxt/zanlib/tree/master/ZanLibrary/src/zan/lib/sample) package.
