@@ -25,7 +25,7 @@ To start coding, create a Java class (which will be referred as _SampleCore_ in 
 
     }
 
-If you run the program as an application now, the application window will crash immediately and you will see a message saying _"Error in 'CoreEngine': No panels set!"_ in your console. This was expected as you need to initialize your class with a panel first before running it. **Panels** are classes which extend the abstract _zan.lib.core.BasePanel_ class in the core module and therefore inherit the methods: `init()`, `destroy()`, `update(double time)` and `render(double ip)`. Those methods will be called by CoreEngine respectively.
+If you run the program as an application now, the application window will close immediately and you will see a message saying _"Error in 'CoreEngine': No panels set!"_ in your console. This was expected as you need to initialize your class with a panel first before running it. **Panels** are classes which extend the abstract _zan.lib.core.BasePanel_ class in the core module and therefore inherit the methods: `init()`, `destroy()`, `update(double time)` and `render(double ip)`. Those methods will be called by CoreEngine respectively.
 
 Create another class extending BasePanel (referred as _SamplePanel_). Every subclass of BasePanel has to override the methods mentioned above. For this tutorial, add a field of the type SampleCore in the SamplePanel class.
 
