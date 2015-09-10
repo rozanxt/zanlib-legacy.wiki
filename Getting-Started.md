@@ -4,7 +4,7 @@ The first thing you have to do before using ZanLibrary is setting up your develo
 
 If you're using Eclipse, create a new Java project. Put the libraries into a folder in the project, for example _lib/zanlib_ and _lib/lwjgl_, then link them to the build path by right-clicking on the project directory (Properties -> Java Build Path -> Libraries -> Add JARs...) and selecting _lib/zanlib/zanlib-#.#.#.jar_ and _lib/lwjgl/jar/lwjgl.jar_. Next, edit the native library location of _lwjgl.jar_ and set its path to _lib/lwjgl/native_.
 
-That's it! Now you can start using ZanLibrary. In this tutorial, we will create a basic program displaying a colored triangle while explaining each of ZanLibrary's important calls.
+That's it! Now you can start using ZanLibrary. In this tutorial, we will create a basic program displaying a rotating triangle while explaining each of ZanLibrary's important calls.
 
 ### Creating a window
 
@@ -114,4 +114,79 @@ Now, we can finally create our VertexObject.
 
 In `setAttributes(int coords, int normals, int colors, int texcoords)` we specify the structure of our vertex array. As mentioned above, it consists of **two position coordinates** and **three color values**. We haven't added any normal or texture coordinates data, so just set them to zero. Note that vertex data should be specified in the order given above. You can change the drawing mode of the VertexObject using the `setDrawMode(int mode)` method. The static final fields for drawing modes in the VertexObject class is identical to those in OpenGL and it is set to `VertexObject.GL_TRIANGLES` by default. You can also create your VertexObject using one single line: `object = new VertexObject(vertices, indices, 2, 0, 3, 0, VertexObject.GL_TRIANGLES)`.
 
-To render your VertexObject, simply call `object.render(shader)` in the `render()` method of SamplePanel. Make sure to call `shader.bind()` first to tell OpenGL to use that shader for rendering. Also, don't forget to call `object.destroy()` and `shader.destroy()` in the `destroy()` method of SamplePanel to clean up, and _voilà!_ Run your program and you will see a colored triangle in your program window.
+To render your VertexObject, simply call `object.render(shader)` in the `render(double ip)` method of SamplePanel. Make sure to call `shader.bind()` first to tell OpenGL to use that shader for rendering. Also, don't forget to call `object.destroy()` and `shader.destroy()` in the `destroy()` method of SamplePanel to clean up, and _voilà!_ Run your program and you will see a colored triangle in your program window.
+
+### Object transformations
+
+Now, we will head to object transformations. Without it, you won't see any of your game objects moving! In older OpenGL versions, one is able to transform objects by calling methods like `glTranslatef(float x, float y, float z)`, `glRotatef(float angle, float x, float y, float z)` or `glScalef(float x, float y, float z)`. This functionality is also included in the DefaultShader class.
+
+Without explaining further (this will be outlined in another article), you can add this block of code prior to rendering your object.
+
+    public void render(double ip) {
+        shader.bind();
+
+        shader.pushMatrix();
+        shader.translate(0.2, 0.0, 0.0);
+        shader.rotate(45.0, 0.0, 0.0, 1.0);
+        shader.scale(0.8, 0.8, 1.0);
+        shader.applyModelMatrix();
+        object.render(shader);
+        shader.popMatrix();
+
+        shader.unbind();
+    }
+
+`translate(double x, double y, double z)` defines the displacement of your object from its original position, `rotate(double angle, double x, double y, double z)` rotates an object by the angle you specify in degree along the axis described by the following vector (in this case, the z-axis pointing towards the observer) and `scale(double x, double y, double z)` resizes an object by the factors specified. Note that changing the order of these methods will change the result of the transformation.
+
+`pushMatrix()` appends a new matrix to the matrix stack in DefaultShader, copying the content of the previous matrix, while `popMatrix()` discards the current matrix and selects the previous one in the stack as current matrix. `applyModelView()` applies the current matrix configuration in the stack to the shader, so every object rendered after this method will be transformed according to the applied matrix. But again, those things will be outlined in another article. You may experiment with object transformations first before going to the next part of this tutorial.
+
+### Timing and interpolation
+
+ZanLibrary uses a **self-adjusting fixed timestep game loop** rather than one which calculates passed time between each update call and pass on a so-called delta value. _Fixed timestep_ means that the update method in your set panel will be called _x_ times per second; _x_ describing a fixed value you specify using `core.setTargetUPS(double ups)` which is 50.0 by default. _Self-adjusting_ means that in case of running too fast or falling behind, ZanLibrary will adjust the update call frequency, so that the game logic will still be consistent to the time.
+
+So let's say we want to rotate our triangle exactly by 180° per second. Then all you have to do is defining a variable (referred as _tick_ in this tutorial) and adding 3.6 to it every time the update method is called.
+
+    public void update(double time) {
+        tick += 3.6;
+    }
+
+Note that the _time_ parameter is just the current time calculated since the start of your program. Usually, we won't need it in a fixed timestep game loop.
+
+If you replace the angle value in your rotate method with _tick_ and run the program, you will see a rotating triangle, just as promised at start. But if you're keen, you will notice that the movement of your triangle is a little bit jaggy. This is caused by the fact that the rotation only changes 50 times in a second. Our screen however renders the objects more frequently. To make the movement smooth, we could also interpolate the rotation between each update call. ZanLibrary's _zan.lib.util.Utility_ class has a simple method for this job.
+
+    public void render(double ip) {
+        shader.bind();
+
+        double iTick = Utility.interpolateLinear(tick - 3.6, tick, ip);
+
+        shader.pushMatrix();
+        shader.translate(0.0, 0.0, 0.0);
+        shader.rotate(iTick, 0.0, 0.0, 1.0);
+        
+        ...
+    }
+
+The first argument takes the previous value of your variable. Usually, you define another variable to store that previous value but as we know that our tick variable differs exactly by 3.6 between each update, we can just set it to _tick - 3.6_. The next argument clearly takes the current value of the variable to be interpolated. For the last argument we take the parameter given by CoreEngine. _ip_ describes the course of time between two updates, marking 0.0 as the time of the last update and 1.0 as the current one.
+
+### Keyboard and mouse input
+
+For the last part of this basic tutorial, I will make a short introduction into keyboard/mouse input and window commands. ZanLibrary has a class called _zan.lib.input.InputManager_ which handles every keyboard and mouse input given by the user, making it easy for you to integrate them into your game. All you need to do is writing a condition in the update method of your panel class with the following syntax:
+
+    if (InputManager.isKeyPressed(InputManager.IM_KEY_A)) {
+        // things to do if the user presses the A key
+    }
+
+Aside from that there are also methods like `isKeyReleased(int key)`, `isKeyDown(int key)`, `isMousePressed(int button)`, `isMouseEntered()`, etc. all of which you can look up in the ZanLibrary documentation along with the static final fields needed. You can also get the mouse position or movement by using `getMouseX()` and `getMouseDX()` respectively.
+
+Finally, you can toggle fullscreen mode easily with the `core.toggleFullScreen()` method and terminate your program using `core.close()`. To demonstrate, add these lines of code to your panel's update method:
+
+    if (InputManager.isKeyReleased(InputManager.IM_KEY_ESCAPE)) core.close();
+    else if (InputManager.isKeyReleased(InputManager.IM_KEY_F11)) core.toggleFullScreen();
+
+### Conclusion
+
+Congratulations, you have made your first step into Java game programming using ZanLibrary! This tutorial provides a basic understanding on how to use ZanLibrary, however there are still many useful features explained in other articles. You can also find sample codes as well as the source code to this tutorial in the [sample](https://github.com/rozanxt/zanlib/tree/master/ZanLibrary/src/zan/lib/sample) folder.
+
+ZanLibrary is designed to be _simple_ and _easy-to-use_ rather than complete and solid. It is therefore directed at those who have basic Java programming knowledge and want to start creating a game without dealing with complicated stuff first. My intent is to motivate people to start programming games first, before explaining each of the aspects needed to create such a game.
+
+Thank you for reading this tutorial!
