@@ -21,6 +21,6 @@ ZanLibrary's features are divided into several modules, each representing a pack
 - **Graphics module** (OpenGL wrapper, texture loader, text rendering, etc.)
 - **Sound module** (3D audio playback)
 - **Network module** (socket programming)
-- **Utility module** (maths library, file reader, data interface, misc. utilities)
+- **Utility module** (math library, file reader, data interface, misc. utilities)
 
 Sample codes using ZanLibrary can be found in the [sample](https://github.com/rozanxt/zanlib-legacy/tree/main/LWJGL3/src/zan/lib/sample) package.
