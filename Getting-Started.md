@@ -1,6 +1,6 @@
 ### Initial setup
 
-The first thing you have to do before using ZanLibrary is setting up your development environment. I recommend using [Eclipse](https://eclipse.org/) as the tutorials in this wiki will be based on it. Download the latest version of ZanLibrary and LWJGL 3 either from this [repository](https://github.com/rozanxt/zanlib) or from the [official LWJGL website](http://www.lwjgl.org/download). For ZanLibrary, you only need the latest _zanlib-#.#.#.jar_ file located in the [release](https://github.com/rozanxt/zanlib/tree/master/ZanLibrary/release) folder. I will serve an external link for this file soon, so you don't have to download the whole repository.
+The first thing you have to do before using ZanLibrary is setting up your development environment. I recommend using [Eclipse](https://eclipse.org/) as the tutorials in this wiki will be based on it. Download the latest version of ZanLibrary and LWJGL either from this [repository](https://github.com/rozanxt/zanlib-legacy) or from the [official LWJGL website](http://www.lwjgl.org/download). For ZanLibrary, you only need the latest _zanlib-#.#.#.jar_ file located in the [release](https://github.com/rozanxt/zanlib-legacy/releases) folder. I will serve an external link for this file soon, so you don't have to download the whole repository.
 
 If you're using Eclipse, create a new Java project. Put the libraries into a folder in the project, for example _lib/zanlib_ and _lib/lwjgl_, then link them to the build path by right-clicking on the project directory (Properties -> Java Build Path -> Libraries -> Add JARs...) and selecting _lib/zanlib/zanlib-#.#.#.jar_ and _lib/lwjgl/jar/lwjgl.jar_. Next, edit the native library location of _lwjgl.jar_ and set its path to _lib/lwjgl/native_.
 
@@ -198,7 +198,7 @@ Run the program and test it out!
 
 ### Conclusion
 
-Congratulations, you have made your first step into Java game programming using ZanLibrary! This tutorial provides a basic understanding on how to use ZanLibrary, however there are still many useful features explained in other articles. You can also find sample codes as well as the source code to this tutorial in the [sample](https://github.com/rozanxt/zanlib/tree/master/ZanLibrary/src/zan/lib/sample) folder.
+Congratulations, you have made your first step into Java game programming using ZanLibrary! This tutorial provides a basic understanding on how to use ZanLibrary, however there are still many useful features explained in other articles. You can also find sample codes as well as the source code to this tutorial in the [sample](https://github.com/rozanxt/zanlib-legacy/tree/main/LWJGL3/src/zan/lib/sample) folder.
 
 ZanLibrary is designed to be _simple_ and _easy-to-use_ rather than complete and solid. It is therefore directed at those who have basic Java programming knowledge and want to start creating a game without dealing with complicated stuff first. My intent is to motivate people to start programming games first, before explaining each of the aspects needed to create such a game.
 
